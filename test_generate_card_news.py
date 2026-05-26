@@ -6,7 +6,7 @@ from unittest.mock import patch
 # content_database와 output 폴더 생성 없이 임포트하기 위해 경로 추가
 sys.path.insert(0, os.path.dirname(__file__))
 
-with patch("os.makedirs"):
+with patch("generate_card_news.os.makedirs"):
     from generate_card_news import build_table_rows, get_rank_medal
 
 BG_EVEN = "rgba(57,255,20,0.12)"
@@ -50,7 +50,7 @@ def test_rank_medals_in_output():
     assert "🥇" in html
     assert "🥈" in html
     assert "🥉" in html
-    assert ">4<" in html
+    assert 'class="rank-cell">4<' in html
 
 
 def test_even_rows_have_even_background():
